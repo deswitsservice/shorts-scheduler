@@ -115,6 +115,7 @@ class BrowserWorker:
                          '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check',
                          '--disable-session-crashed-bubble', '--window-size=%d,%d' % _window_size(),
                          '--disable-features=MacWebContentsOcclusion', '--disable-backgrounding-occluded-windows',
+                         '--mute-audio',  # upload pages autoplay previews; the posting browser never needs sound
                          '--window-position=-2400,-2400', 'about:blank']
                 if _manual_url is not None:
                     flags = [f'--user-data-dir={self.profile}', '--no-first-run', '--no-default-browser-check',

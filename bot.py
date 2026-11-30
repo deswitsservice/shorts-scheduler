@@ -208,6 +208,9 @@ def start_chrome(urls=(), background=True):
         command += ["-a", "/Applications/Google Chrome.app", "--args",
                     f"--user-data-dir={PROFILE}", f"--remote-debugging-port={PORT}",
                     "--no-first-run", "--no-default-browser-check",
+                    # Upload pages autoplay the video preview (Business Suite composer, Studio), which played out loud
+                    # on the owner's Mac during every post. Nothing here ever needs sound.
+                    "--mute-audio",
                     # A hidden/off-screen window is otherwise treated as a background tab and throttled: a Meta
                     # upload crawled from 60% to 73% over minutes (2026-10-03). Same flags as webapp/browser_worker.py.
                     "--disable-features=MacWebContentsOcclusion", "--disable-backgrounding-occluded-windows",
